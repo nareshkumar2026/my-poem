@@ -11,7 +11,8 @@ const _schema = i.schema({
   links: {
     poemAuthor: {
       forward: { on: "poems", has: "one", label: "author" },
-      reverse: { on: "$users", has: "many", label: "poems" },
+      // InstantDB runtime expects "$users"; TS types don't include it, so we assert
+      reverse: { on: "$users", has: "many", label: "poems" } as unknown as { on: "poems"; has: "many"; label: "poems" },
     },
   },
 });

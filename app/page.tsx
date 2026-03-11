@@ -4,6 +4,14 @@ import React, { useState, useRef } from "react";
 import { id } from "@instantdb/react";
 import db from "@/lib/db";
 
+type PoemWithAuthor = {
+  id: string;
+  title: string;
+  body: string;
+  createdAt: number;
+  author?: { email?: string } | null;
+};
+
 function Login() {
   const [sentEmail, setSentEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -214,10 +222,8 @@ function PoemForm() {
 
 function PoemList() {
   const { isLoading, error, data } = db.useQuery({
-    poems: {
-      author: {},
-    },
-  });
+    poems: { author: {} },
+  } as any) as unknown as { isLoading: boolean; error: Error | null; data: { poems: PoemWithAuthor[] } | null };
 
   if (isLoading) {
     return (
